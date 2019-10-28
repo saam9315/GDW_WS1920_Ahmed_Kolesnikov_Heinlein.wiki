@@ -20,6 +20,7 @@ Quellen:
 - Bei Aufgabe 4 hatte ich Schwierigkeiten mit schleifen. Erstens habe ich eine endlose While schleife geschrieben, die ständig eine Bewertung vom User einliest und die entsprechenden Werte ändert aber beim Ausführen des Programms wurde die Frage ständig gezeigt und man kann nichts eingeben. Es wurde also nicht auf die Eingabe gewartet und die Schleife hat sich ständig wiederholt. Als eine alternative Lösung habe ich eine rekursive Funktion geschrieben und jetzt wird auf die Eingabe des Users gewartet
 
 
+28.10.2019
 Aufgabenblatt 2 
 
 
