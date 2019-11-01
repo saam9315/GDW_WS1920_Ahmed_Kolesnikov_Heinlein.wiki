@@ -21,7 +21,17 @@ Quellen:
 
 
 28.10.2019
+
 Aufgabenblatt 2 
+
+Quellen 
+- https://developer.mozilla.org/de/docs/Web/JavaScript/Guide/Mit_Objekten_arbeiten
+- https://www.dofactory.com/tutorial/javascript-function-objects
+- https://www.w3schools.com/jsref/jsref_concat_string.asp
+- https://www.sitepoint.com/demystifying-javascript-variable-scope-hoisting/
+
+Probleme mit Aufgabe 3,4. Funktion selber wird ausgegeben und nicht den Wert!
+
 
 
  
