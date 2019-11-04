@@ -40,5 +40,5 @@ Quellen
 - https://medium.com/@osiolabs/read-write-json-files-with-node-js-92d03cc82824
 - https://nodejs.org/en/docs/guides/blocking-vs-non-blocking/
 
-
+Problem mit splice, Grund war weil ich "10" und nicht array.length verwendet habe
  
