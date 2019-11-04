@@ -32,6 +32,13 @@ Quellen
 
 Probleme mit Aufgabe 3,4. Funktion selber wird ausgegeben und nicht der Wert!
 
+04.11.2019
+Aufgabenblatt 3
+
+Quellen
+
+- https://medium.com/@osiolabs/read-write-json-files-with-node-js-92d03cc82824
+- https://nodejs.org/en/docs/guides/blocking-vs-non-blocking/
 
 
  
