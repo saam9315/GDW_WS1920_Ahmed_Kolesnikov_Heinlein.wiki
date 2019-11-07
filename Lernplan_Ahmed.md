@@ -1,6 +1,7 @@
 22.10.2019
 
 Aufgabenblatt 1
+
 (1) Setting up Nodejs/ Visual Studio
  
 (2) Setting up Git Repo
