@@ -43,4 +43,6 @@ Quellen
 - https://javascript.info/promise-basics
 
 Problem mit splice, Grund war weil ich "10" und nicht array.length verwendet habe
+
+ 
  
