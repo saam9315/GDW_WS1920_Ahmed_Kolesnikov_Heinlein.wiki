@@ -31,7 +31,7 @@ Quellen
 - https://www.w3schools.com/jsref/jsref_concat_string.asp
 - https://www.sitepoint.com/demystifying-javascript-variable-scope-hoisting/
 
-Probleme mit Aufgabe 3,4. Funktion selber wird ausgegeben und nicht der Wert!
+Probleme mit Aufgabe 3,4. Funktion selber wird ausgegeben und nicht der Wert! (bereits gelöst im Workshop)
 
 04.11.2019
 Aufgabenblatt 3
