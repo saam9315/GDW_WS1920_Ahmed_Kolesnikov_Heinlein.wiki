@@ -44,5 +44,13 @@ Quellen
 
 Problem mit splice, Grund war weil ich "10" und nicht array.length verwendet habe
 
+
+22.11.2019
+Asynchrone Programmierung
+
+Quellen 
+- https://thecodebarbarian.com/unhandled-promise-rejections-in-node.js.html
+-  
+
  
  
