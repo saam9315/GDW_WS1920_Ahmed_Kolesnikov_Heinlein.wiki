@@ -1,0 +1,60 @@
+Das Domainmodell von Meilenstein 1 wurde weiterentwickelt, sodass die Anwendungslogik ausgeprägter und deutlich erkennbar ist.
+
+In unserem Szenario haben wir 3 Probleme festgestellt, mit welchen wir uns befassen wollen:
+
+1- Zu wissen, wo jeder Lieferant zu einem Zeitpunkt sich befindet.
+2- Planung der Routen für Fahrer.
+3- Zu entscheiden, welcher Fahrer neu einkommende Bestellungen übernehmen soll.
+
+Unsere Anwendungslogik hilft diese Probleme zu beseitigen durch folgende Konzepte:
+
+- Jede Bestellung hat eine Wartezeit
+
+- Die Wartezeit wird berechnet durch die Berechnung der Route von dem aktuellen Standort eines Fahrers zu der angegebene Adresse von dem Kunden. 
+
+- Ein zusätzlicher Aspekt, der die Wartezeit verlängern könnte ist die aktuelle Lage des Wetters.
+
+Sowohl Die Route Berechnung als auch die Wetteranlage info werden mit Hilfe eines externen Web services generiert. 
+
+Es gibt eine große Auswahl von Map-Services und Wetterservices Anbietern wie:
+
+Maps API Options: Google Maps, Bing Maps, MapQuest, OpenStreetMap, Here WeGo, Apple Maps, Yandex Maps.
+
+Weather API Options: OpenWeatherMap, Weatherbit, AccuWeather, Dark Sky, Weather2020 
+
+
+Ein Beispiel, wie die Anwendungslogik aussehen könnte:
+
+Zunächst wird die Wartezeit jeder Bestellung berechnet wie folgendes und dem Kunden übermittelt.
+
+Angenommen, Eine Pizza braucht 25 Minuten Backzeit, es wird darauf die Dauer der Route addiert. letztendlich wird die aktuelle Wetterlage in Betracht gezogen und gegebenenfalls wird sich die Wartezeit verlängern Falls nötig.     
+
+Es gilt folgendes Ziel wird mit der Routensuche angestrebt 
+
+-Die Fahrzeit soll so gering wie möglich gehalten werden mit der Voraussetzung, das eine maximale Wartezeit X für einen Kunden nicht überschritten wird.
+
+
+Ein Beispiel wie für die Routensuche:
+
+Wir gehen von einer Stadt mit 4 Straßen N, O, S und W aus, welche die Himmelsrichtungen repräsentieren und 100 Meter 1 Minute entfernt ist.
+
+Beispiel 1:
+Fahrer F wird mit 3 Bestellungen für 200m N (A), 300m O (B) und 800m O (C) . Nach Auslieferung der 1 Bestellung und bei 100m O kommt eine Bestellung für 100m W (D) ein. Fahrer A ist zu dem Zeitpunkt am nächsten an der Pizzeria dran. Soll das System dem Fahrer den Befehl geben umzudrehen um die Bestellung anzunehmen?
+
+a) Würde der Fahrer nicht umdrehen und die 2. und 3. Bestellung ausliefern bevor er zurückfährt, würde die Person B 2 Minuten und C 2+5=7 Minuten warten. Danach würde F 800 Meter zurückfahren um die Pizza abzugeben und 100 weitere, um die Pizza abzugeben. Somit hätte D eine Wartezeit von 2+5+8+1=16 Minuten.
+
+b) Würde F zurückfahren, müsste D 1+1=2 Minuten warten, bevor der Fahrer wieder zu seiner Ursprünglichen Route zurückkehrt und nach 1+1+4=6 Minuten die Pizza bei B und nach 1+1+4+5=11 Minuten die letzte Bestellung C erreicht.
+
+Auf den 1. Blick erscheint das zurückfahren die richtige Entscheidung gewesen zu sein. die insgesamte Wartezeit war 19 anstatt 25 Minuten. Jedoch muss man nun beachten, das wobei die Bestellung von D gerade erst angekommen war, B und C bereits auf die Auslieferung von Pizza A warten mussten. Zu dem Zeitpunkt, als die Bestellung von D ankam, hatten B und C bereits 5 Minuten gewartet(200 bis A, 200 zurück und 100 nach O). Dies würde bedeuten, dass die tatsächliche Wartezeiten in Beispiel a) für B=7, C=13 und D=16, während Sie in b) B=11 C=16 D=2 Somit wäre b immernoch die richtige Strategie gewesen, da die höchste Wartezeit in beiden Beispielen 16 Minuten ist und die Gesamtwartezeit 29 und nicht 36 ist.
+
+
+Bemerkenswert ist, dass es keine "optimalste" Antwort auf die Frage gibt wie man die Route planen kann. Stattdessen kann je nach subjektiver Meinung für jede alternative argumentiert werden. Wir entscheiden uns stattdessen einfach für eine Ansicht, welche wir später noch ändern könnten wenn sich in der Praxis zeigen würde das diese nicht den gewünschten Erfolg mit sich bringt.
+
+Ab welcher Differenz von maximaler Wartezeit und Gesamtwartezeit lohnt sich ein ändern der Route? Dies gilt es zu bestimmen, damit das System dies als Formel benutzt um zu entscheiden ob sich ein Zurückfahren lohnt. 
+
+
+
+
+
+
+ 
