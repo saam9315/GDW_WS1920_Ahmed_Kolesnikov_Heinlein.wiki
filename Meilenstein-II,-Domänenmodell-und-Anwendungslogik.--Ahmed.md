@@ -1,3 +1,6 @@
+**Domänenmodell**
+
+
 Das Domainmodell von Meilenstein 1 wurde weiterentwickelt, sodass die Anwendungslogik ausgeprägter und deutlich erkennbar ist.
 
 In unserem Szenario haben wir 3 Probleme festgestellt, mit welchen wir uns befassen wollen:
@@ -34,7 +37,7 @@ Es gilt folgendes Ziel wird mit der Routensuche angestrebt
 -Die Fahrzeit soll so gering wie möglich gehalten werden mit der Voraussetzung, das eine maximale Wartezeit X für einen Kunden nicht überschritten wird.
 
 
-Ein Beispiel wie für die Routensuche:
+Ein Beispiel für die Routensuche:
 
 Wir gehen von einer Stadt mit 4 Straßen N, O, S und W aus, welche die Himmelsrichtungen repräsentieren und 100 Meter 1 Minute entfernt ist.
 
@@ -53,6 +56,34 @@ Bemerkenswert ist, dass es keine "optimalste" Antwort auf die Frage gibt wie man
 Ab welcher Differenz von maximaler Wartezeit und Gesamtwartezeit lohnt sich ein ändern der Route? Dies gilt es zu bestimmen, damit das System dies als Formel benutzt um zu entscheiden ob sich ein Zurückfahren lohnt. 
 
 
+
+**Datenstrukturen**
+
+In unserem Software werden wir folgende Datenstrukturen haben:
+
+Kunde{
+Kundenummer=123
+Vorname=""
+Nachname=""
+Adresse=""
+Handynummer=123
+}
+
+Bestellung{
+PizzaTyp=""
+Anzahl=123
+Adresse=""
+Wartezeit=123
+}
+
+Fahrer{
+Fahrernummer=123
+Autonummer=123
+Vorname=""
+Nachname=""
+Adresse=""
+aktuellerStandOrt=
+}
 
 
 
