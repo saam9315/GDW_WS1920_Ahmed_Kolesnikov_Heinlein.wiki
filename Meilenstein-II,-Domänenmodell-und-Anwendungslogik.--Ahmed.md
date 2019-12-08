@@ -62,29 +62,49 @@ Ab welcher Differenz von maximaler Wartezeit und Gesamtwartezeit lohnt sich ein 
 In unserem Software werden wir folgende Datenstrukturen haben:
 
 Kunde{
+
 KundeID=123
+
 Vorname=""
+
 Nachname=""
+
 Adresse=""
+
 Handynummer=123
+
 }
 
 Bestellung{
+
 BestellungID=123
+
 KundeID=123
+
 PizzaTyp=
+
 Anzahl=123
+
 Adresse=""
+
 Wartezeit=123
+
 Route=
+
 }
 
 Fahrer{
+
 FahrerID=123
+
 Vorname=""
+
 Nachname=""
+
 Adresse=""
+
 BestellungID=123
+
 }
 
 
