@@ -61,7 +61,7 @@ Ab welcher Differenz von maximaler Wartezeit und Gesamtwartezeit lohnt sich ein 
 
 In unserem Software werden wir folgende Datenstrukturen haben:
 
-Kunde{
+**Kunde**{
 
 KundeID=123
 
@@ -75,7 +75,7 @@ Handynummer=123
 
 }
 
-Bestellung{
+**Bestellung**{
 
 BestellungID=123
 
@@ -93,7 +93,7 @@ Route=
 
 }
 
-Fahrer{
+**Fahrer**{
 
 FahrerID=123
 
