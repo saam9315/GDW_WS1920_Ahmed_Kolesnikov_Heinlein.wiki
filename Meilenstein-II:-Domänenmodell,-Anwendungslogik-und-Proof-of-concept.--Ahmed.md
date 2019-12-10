@@ -150,5 +150,5 @@ Die Überprüfung der API wurde mit Hilfe von folgendem Tutorial ausgeführt:
 https://codeburst.io/build-a-simple-weather-app-with-node-js-in-just-16-lines-of-code-32261690901d 
 
 
-Javascript file "WeatherApi.js" befindet sich in der Code Seite
+Javascript file "WeatherAPI.js" befindet sich in der Code Seite
  
