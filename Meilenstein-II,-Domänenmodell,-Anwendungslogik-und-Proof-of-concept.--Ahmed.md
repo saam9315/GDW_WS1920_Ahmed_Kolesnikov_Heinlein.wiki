@@ -1,7 +1,7 @@
 **Domänenmodell**
 
 
-Das Domainmodell von Meilenstein 1 wurde weiterentwickelt, sodass die Anwendungslogik ausgeprägter und deutlich erkennbar ist.
+Das Domäinenmodell  von Meilenstein 1 wurde weiterentwickelt, sodass die Anwendungslogik ausgeprägter und deutlich erkennbar ist.
 
 In unserem Szenario haben wir 3 Probleme festgestellt, mit welchen wir uns befassen wollen:
 
@@ -18,7 +18,7 @@ Unsere Anwendungslogik hilft diese Probleme zu beseitigen durch folgende Konzept
 - Die Wartezeit wird berechnet durch die Berechnung der Route von dem aktuellen Standort eines Fahrers zu der angegebene Adresse von dem Kunden und dazu wird noch die Wetterlage in Betracht gezogen. 
 
 
-Im Domainmodell wurde es deutlicher gemacht, wie die Entität Wartezeit generiert wird. Nämlich durch die Entitäten Route (Routeberechnung), Wetterlage und Standort der Fahrer. 
+Im Domäinenmodell wurde es deutlicher gemacht, wie die Entität Wartezeit generiert wird. Nämlich durch die Entitäten Route (Routeberechnung), Wetterlage und Standort der Fahrer. 
 
 Die Entität Management wurde hinzugefügt, um zu verdeutlichen, dass der Fahrer nach jeder gelieferter Bestellung seinen Standort übermittelt, sodass das Management den Überblick hat, wo sich jeder Fahrer zu jedem Zeitpunkt befindet. Damit ist es möglich die Routen zu berechnen wenn eine neue Bestellung einkommt und zu entscheiden ob es eine Änderung vorzunehmen ist. 
 
@@ -119,6 +119,30 @@ Route= // wird vom externen Web Service generiert
 }
 
 
+**Proof Of Concept**: 
+Externer Web Service OpenWeatherMap
 
+In unserer Anwendungslogik ist es geplant, die Wetterlage in Betracht zu ziehen bei der Berechnung von der Wartezeit jeder Bestellung. Die Wartezeit kann sich darum verlängern falls nötig.
+
+Mit Hilfe von OpenWeatherMap API werden wir aktuelle Info zur Wetterlage holen und in die Berechnung berücksichtigen
+
+
+Bevor man die API, benutz braucht man einen API Key. Man kann einen Key kostenlos generieren nachdem man sich registriert hat.
+
+Folgende Seite zeigt die Einschränkungen von der kostenlosen Version:
+https://openweathermap.org/price
+
+
+Schwierigkeiten bei der Ausführung:
+
+Die Api lässt sich sehr leicht ansprechen und die Ausführung ging einfach.
+
+Am Anfang gab es allerdings folgende Fehlermeldung wegen den Permissions "npm update check failed".
+
+Nach weiteren Recherchen wurde folgende Kommando als eine Lösung gefunden 
+
+sudo chown -R $USER:$(id -gn $USER) /Users/{username}/.config
+
+Das Kommando dient zur Änderung der Permissions für die Datei .config  
 
  
