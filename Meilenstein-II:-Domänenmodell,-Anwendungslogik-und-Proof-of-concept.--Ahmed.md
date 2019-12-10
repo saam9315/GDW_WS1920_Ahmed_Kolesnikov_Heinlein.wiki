@@ -13,7 +13,9 @@ In unserem Szenario haben wir 3 Probleme festgestellt, mit welchen wir uns befas
 
 Unsere Anwendungslogik hilft diese Probleme zu beseitigen durch folgende Konzepte:
 
-- Jede Bestellung hat eine Wartezeit
+- Jeder Fahrer Übermittelt seinen Progress dem Management, wenn er eine Bestellung liefert.  
+
+- Jede Bestellung hat eine Wartezeit.
 
 - Die Wartezeit wird berechnet durch die Berechnung der Route von dem aktuellen Standort eines Fahrers zu der angegebene Adresse von dem Kunden und dazu wird noch die Wetterlage in Betracht gezogen. 
 
