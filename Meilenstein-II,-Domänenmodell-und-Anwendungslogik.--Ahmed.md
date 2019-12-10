@@ -6,7 +6,9 @@ Das Domainmodell von Meilenstein 1 wurde weiterentwickelt, sodass die Anwendungs
 In unserem Szenario haben wir 3 Probleme festgestellt, mit welchen wir uns befassen wollen:
 
 1- Zu wissen, wo jeder Lieferant zu einem Zeitpunkt sich befindet.
+
 2- Planung der Routen für Fahrer.
+
 3- Zu entscheiden, welcher Fahrer neu einkommende Bestellungen übernehmen soll.
 
 Unsere Anwendungslogik hilft diese Probleme zu beseitigen durch folgende Konzepte:
