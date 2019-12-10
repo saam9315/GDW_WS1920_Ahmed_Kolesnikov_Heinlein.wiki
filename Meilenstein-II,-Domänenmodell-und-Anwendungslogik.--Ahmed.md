@@ -13,9 +13,14 @@ Unsere Anwendungslogik hilft diese Probleme zu beseitigen durch folgende Konzept
 
 - Jede Bestellung hat eine Wartezeit
 
-- Die Wartezeit wird berechnet durch die Berechnung der Route von dem aktuellen Standort eines Fahrers zu der angegebene Adresse von dem Kunden. 
+- Die Wartezeit wird berechnet durch die Berechnung der Route von dem aktuellen Standort eines Fahrers zu der angegebene Adresse von dem Kunden und dazu wird noch die Wetterlage in Betracht gezogen. 
 
-- Ein zusätzlicher Aspekt, der die Wartezeit verlängern könnte ist die aktuelle Lage des Wetters.
+
+Im Domainmodell wurde es deutlicher gemacht, wie die Entität Wartezeit generiert wird. Nämlich durch die Entitäten Route (Routeberechnung), Wetterlage und Standort der Fahrer. 
+
+Die Entität Management wurde hinzugefügt, um zu verdeutlichen, dass der Fahrer nach jeder gelieferter Bestellung seinen Standort übermittelt, sodass das Management den Überblick hat, wo sich jeder Fahrer zu jedem Zeitpunkt befindet. Damit ist es möglich die Routen zu berechnen wenn eine neue Bestellung einkommt und zu entscheiden ob es eine Änderung vorzunehmen ist. 
+
+
 
 Sowohl Die Route Berechnung als auch die Wetteranlage info werden mit Hilfe eines externen Web services generiert. 
 
@@ -28,7 +33,7 @@ Weather API Options: OpenWeatherMap, Weatherbit, AccuWeather, Dark Sky, Weather2
 
 Ein Beispiel, wie die Anwendungslogik aussehen könnte:
 
-Zunächst wird die Wartezeit jeder Bestellung berechnet wie folgendes und dem Kunden übermittelt.
+Erstens wird die Wartezeit jeder Bestellung berechnet wie folgendes und dem Kunden übermittelt.
 
 Angenommen, Eine Pizza braucht 25 Minuten Backzeit, es wird darauf die Dauer der Route addiert. letztendlich wird die aktuelle Wetterlage in Betracht gezogen und gegebenenfalls wird sich die Wartezeit verlängern Falls nötig.     
 
@@ -37,7 +42,7 @@ Es gilt folgendes Ziel wird mit der Routensuche angestrebt
 -Die Fahrzeit soll so gering wie möglich gehalten werden mit der Voraussetzung, das eine maximale Wartezeit X für einen Kunden nicht überschritten wird.
 
 
-Ein Beispiel für die Routensuche:
+Ein Beispiel für die Routensuche: (Übernommen von "Projektidee Update #1" in Issues Seite)
 
 Wir gehen von einer Stadt mit 4 Straßen N, O, S und W aus, welche die Himmelsrichtungen repräsentieren und 100 Meter 1 Minute entfernt ist.
 
@@ -73,6 +78,8 @@ Adresse=""
 
 Handynummer=123
 
+Bestellungen Bestellung []= array von Besttelungen
+
 }
 
 **Bestellung**{
@@ -89,7 +96,6 @@ Adresse=""
 
 Wartezeit=123
 
-Route=
 
 }
 
@@ -103,7 +109,9 @@ Nachname=""
 
 Adresse=""
 
-BestellungID=123
+Bestellungen Bestellung []= //array von aktuellen Bestellungen, die der Fahrer zuständig ist zu liefern 
+
+Route= // wird vom externen Web Service generiert  
 
 }
 
