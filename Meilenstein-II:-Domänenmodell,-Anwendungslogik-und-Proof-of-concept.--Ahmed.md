@@ -93,13 +93,15 @@ BestellungID=123
 
 KundeID=123
 
+eingekommenUm= //Uhrzeit
+
 PizzaTyp=
 
 Anzahl=123
 
 Adresse=""
 
-Wartezeit=123
+Wartezeit=123 //Wird berechnet und hier gespeichert 
 
 
 }
