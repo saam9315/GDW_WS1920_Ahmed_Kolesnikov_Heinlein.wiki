@@ -64,6 +64,7 @@ Ab welcher Differenz von maximaler Wartezeit und Gesamtwartezeit lohnt sich ein 
 
 
 
+
 **Datenstrukturen**
 
 In unserem Software werden wir folgende Datenstrukturen haben:
