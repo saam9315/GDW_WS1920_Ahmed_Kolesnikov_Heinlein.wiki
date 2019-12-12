@@ -158,7 +158,11 @@ Javascript file "WeatherAPI.js" befindet sich auf der Code Seite
  
 
 
-Überlegungen zur Aufgabe 2 vom Bewertungsbogen:
+
+
+
+
+**Überlegungen zur Aufgabe 2 vom Bewertungsbogen:**
 
 
 Primärressourcen/Listenressourcen: Kunden, Bestellungen, Fahrer
