@@ -156,3 +156,100 @@ https://codeburst.io/build-a-simple-weather-app-with-node-js-in-just-16-lines-of
 
 Javascript file "WeatherAPI.js" befindet sich auf der Code Seite
  
+
+
+Überlegungen zur Aufgabe 2 vom Bewertungsbogen:
+
+
+Primärressourcen/Listenressourcen: Kunden, Bestellungen, Fahrer
+
+Subressourcen: Wartezeit, Route(Fahrer)
+
+Rest Schritten:
+
+1- Ressourcen Adressierung  (eindeutiger Identifier):
+
+Beispiel:
+
+-http://pizzagummersbach.com/customer/1234
+
+-http://pizzagummersbach.com/order/1234
+
+2- Verlinken der Entitäten 
+
+Beispiel: 
+
+<order self= http://pizzagummersbach.com/order/1234>
+<driver ref= http://pizzagummersbach.com/driver/1234 />
+<customer ref= http://pizzagummersbach.com/customer/1234 />
+</order>
+
+3- Verwendung der Standard Verben 
+
+Beispiel:
+
+**Customer** 
+
+POST -> URI(/customer) -> erstellt einen neuen customer. Bei Erfolg kriegt man einen 
+
+Location Header welcher den neuen Customer ID ergibt 
+
+GET -> URI(/customer{customerID}) -> Fragt den Status eines Customer mit einem ID {customerID}
+
+
+PUT -> URI(/customer{customerID}) -> Aktuallisiert den Customer mit ID {customerID}. Daten werden in der vollen Repräsentation vorgestellt 
+
+
+DELETE -> URI(/customer{customerID}) -> Customer mit ID {customerID} wird gelöscht 
+
+
+Path vs Query Parameter:
+
+Query Parameter
+GET/customer?id=1234 -> damit können wir den Customer mit id = 1234 rausfiltern
+
+Path Parameter
+GET/customer/1234 -> damit können wir den Customer mit id = 1234 identifizieren 
+
+
+
+4- Repräsentation
+
+GET/customer/1234
+Host: pizzagummersbach.com
+Accept:customer/json
+
+
+{"customer":
+    {
+     "vorname" : "Michael"
+     "Nachname" : "Müller"
+      ......
+     }
+}
+
+
+5- Zustandslose Kommunikation 
+
+Beispiel:
+
+GET/customer/1234
+Host: pizzagummersbach.com
+Accept: customer/order.json
+....
+shutdown
+update software 
+replace software 
+startup
+...
+GET/customer/1234/order/1234
+Host: pizzagummersbach.com
+Accept: customer/order.json
+<order> .... </order>
+
+
+
+
+
+
+
