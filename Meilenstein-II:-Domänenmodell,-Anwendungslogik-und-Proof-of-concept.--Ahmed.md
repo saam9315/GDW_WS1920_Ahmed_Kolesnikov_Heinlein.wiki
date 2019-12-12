@@ -155,13 +155,8 @@ https://codeburst.io/build-a-simple-weather-app-with-node-js-in-just-16-lines-of
 
 
 Javascript file "WeatherAPI.js" befindet sich auf der Code Seite
- 
 
 
-
-
-
-.
 **Überlegungen zur Aufgabe 2 vom Bewertungsbogen:**
 
 
