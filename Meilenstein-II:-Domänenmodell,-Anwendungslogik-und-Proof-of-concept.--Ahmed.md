@@ -215,16 +215,24 @@ GET/customer/1234 -> damit können wir den Customer mit id = 1234 identifizieren
 4- Repräsentation
 
 GET/customer/1234
+
 Host: pizzagummersbach.com
+
 Accept:customer/json
 
 
 {"customer":
+
     {
+
      "vorname" : "Michael"
+
      "Nachname" : "Müller"
+
       ......
+
      }
+
 }
 
 
@@ -233,17 +241,29 @@ Accept:customer/json
 Beispiel:
 
 GET/customer/1234
+
 Host: pizzagummersbach.com
+
 Accept: customer/order.json
+
 ....
+
 shutdown
+
 update software 
+
 replace software 
+
 startup
+
 ...
+
 GET/customer/1234/order/1234
+
 Host: pizzagummersbach.com
+
 Accept: customer/order.json
+
 <order> .... </order>
 
 
